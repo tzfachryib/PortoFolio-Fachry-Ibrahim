@@ -1,0 +1,143 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Fachry Ibrahim</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Lora (Retro Serif) & Plus Jakarta Sans (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        creamLight: '#FDF7E4',
+                        creamAccent: '#FAF1E4',
+                        sageLight: '#CEDEBD',
+                        sageMedium: '#9EB384',
+                        forestGreen: '#435334',
+                    },
+                    fontFamily: {
+                        serif: ['Lora', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom smooth transition and scroll behaviors */
+        .retro-shadow {
+            box-shadow: 4px 4px 0px #435334;
+        }
+        .retro-shadow-lg {
+            box-shadow: 12px 12px 0px #9EB384;
+        }
+        .retro-shadow:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0px #435334;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-creamLight text-forestGreen font-serif selection:bg-sageMedium selection:text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center gap-2 font-bold text-xl tracking-tighter hover:opacity-80 transition-opacity">
+                <!-- Mountain SVG Icon -->
+                <svg class="w-8 h-8 text-forestGreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+                </svg>
+                <span class="uppercase italic font-black">Fachry Journal</span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex gap-8 text-sm font-sans font-bold uppercase tracking-widest">
+                <a href="#home" class="hover:text-sageMedium transition-colors">Beranda</a>
+                <a href="#skills" class="hover:text-sageMedium transition-colors">Keahlian</a>
+                <a href="#experience" class="hover:text-sageMedium transition-colors">Pengalaman</a>
+                <a href="#blog" class="hover:text-sageMedium transition-colors">Blog</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden flex items-center text-forestGreen focus:outline-none" aria-label="Buka Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-creamLight/95 backdrop-blur-md border-b border-sageLight py-6 px-6 flex flex-col gap-4 text-center font-sans font-bold uppercase tracking-widest shadow-lg">
+            <a href="#home" class="mobile-link py-2 hover:text-sageMedium transition-colors">Beranda</a>
+            <a href="#skills" class="mobile-link py-2 hover:text-sageMedium transition-colors">Keahlian</a>
+            <a href="#experience" class="mobile-link py-2 hover:text-sageMedium transition-colors">Pengalaman</a>
+            <a href="#blog" class="mobile-link py-2 hover:text-sageMedium transition-colors">Blog</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Mountain / Pine Tree Decors (SVG) -->
+        <div class="absolute inset-0 z-0 select-none pointer-events-none">
+            <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-creamLight to-transparent z-10"></div>
+            <div class="flex items-end justify-center h-full opacity-[0.07]">
+                <!-- Left Pine Tree -->
+                <svg class="w-[300px] h-[300px] md:w-[400px] md:h-[400px] text-forestGreen mb-[-100px] ml-[-50px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="m12 2 8 16H4L12 2z"/>
+                    <path d="m12 6 6 12H6L12 6z"/>
+                    <path d="M12 18v4"/>
+                </svg>
+                <!-- Central Mountain -->
+                <svg class="w-[450px] h-[450px] md:w-[600px] md:h-[600px] text-forestGreen mb-[-150px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75">
+                    <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+                </svg>
+                <!-- Right Pine Tree -->
+                <svg class="w-[200px] h-[200px] md:w-[300px] md:h-[300px] text-forestGreen mb-[-80px] mr-[-50px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="m12 2 8 16H4L12 2z"/>
+                    <path d="M12 18v4"/>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Main Hero Content -->
+        <div class="container mx-auto px-6 relative z-20 text-center">
+            <h1 class="text-4xl md:text-7xl font-black uppercase tracking-tighter leading-tight mb-8 max-w-5xl mx-auto">
+                Selamat Datang di Website Saya <br/>
+                <span class="italic text-sageMedium font-normal">(Fachry Ibrahim)</span>
+            </h1>
+            <p class="max-w-xl mx-auto text-lg md:text-xl font-sans leading-relaxed text-[#556b43] border-t border-sageLight pt-6">
+                Tempat saya mendokumentasikan perjalanan profesional di dunia teknologi dan berbagi pemikiran sederhana seputar hobi serta keseharian.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-sageLight">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                <!-- Section Intro Text -->
+                <div class="max-w-md w-full">
+                    <h2 class="text-4xl font-bold uppercase tracking-tight mb-4 flex items-center gap-3">
+                        <span class="w-12 h-[2px] bg-forestGreen block"></span> Peralatan
+                    </h2>
+                    <p class="font-sans text-[#556b43]">Beberapa teknologi dan perangkat yang biasa saya gunakan untuk menyelesaikan berbagai pekerjaan teknis.</p>
+                </div>
+                
+                <!-- Skill Logos Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 md:gap-12 w-full lg:w-auto">
+                    <!-- Python -->
+                    <div class="group flex flex-col items-center">
+                        <div class="w-24 h-24 bg-creamAccent rounded-2xl flex items-center justify-center p-5 retro-shadow transition-all duration-300">
+                            <img 
+                              src="
+
+```
